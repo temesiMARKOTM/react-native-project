@@ -1,27 +1,13 @@
-import { useState } from 'react';
 import Gomb from './Gomb';
 import Mezo from './Mezo';
 
-export default function UjBejegyzes({ onHozzaad }) {
-  const [cim, setCim] = useState('');
-  const [hely, setHely] = useState('');
-  const [probalt, setProbalt] = useState(false);
-
-  const mentes = () => {
-    setProbalt(true);
-    if (cim.trim() === '' || hely.trim() === '') {
-      return;
-    }
-    onHozzaad(cim.trim(), hely.trim());
-    setCim('');
-    setHely('');
-    setProbalt(false);
-  };
+export default function UjBejegyzes({ urlap }) {
+  const { cim, setCim, hely, setHely, cimHibas, helyHibas, mentes } = urlap;
 
   return (
     <>
-      <Mezo placeholder="Cím" value={cim} onChangeText={setCim} hibas={probalt && cim.trim() === ''} />
-      <Mezo placeholder="Helyszín" value={hely} onChangeText={setHely} hibas={probalt && hely.trim() === ''} />
+      <Mezo placeholder="Cím" value={cim} onChangeText={setCim} hibas={cimHibas} />
+      <Mezo placeholder="Helyszín" value={hely} onChangeText={setHely} hibas={helyHibas} />
       <Gomb cim="Bejegyzés hozzáadása" onPress={mentes} />
     </>
   );

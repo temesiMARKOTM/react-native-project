@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { TemaContext } from '../context/TemaContext';
 import useBejegyzesek from '../hooks/useBejegyzesek';
 import useSzures from '../hooks/useSzures';
+import useUrlap from '../hooks/useUrlap';
 import { tavolsag } from '../theme';
 import Bejegyzes from './Bejegyzes';
 import Kereso from './Kereso';
@@ -17,6 +18,7 @@ function Elvalaszto() {
 export default function Naplo() {
   const { szinek } = useContext(TemaContext);
   const { bejegyzesek, betoltes, frissul, hozzaad, kedvencValt, frissit } = useBejegyzesek();
+  const urlap = useUrlap(hozzaad);
   const { width } = useWindowDimensions();
   const oszlopok = width >= 600 ? 2 : 1;
 
@@ -56,7 +58,7 @@ export default function Naplo() {
         osszes={bejegyzesek.length}
         talalatok={lathato.length}
         kedvencek={bejegyzesek.filter((b) => b.kedvenc)}
-        onHozzaad={hozzaad}
+        urlap={urlap}
       />
     ),
     ListFooterComponent: <Text style={halvany}>{lathato.length} bejegyzés látható</Text>,

@@ -1,4 +1,4 @@
-const kozos = {
+export const kozos = {
   veszely: '#d62828',
   csillag: '#ffffff',
   arnyek: '#000000',

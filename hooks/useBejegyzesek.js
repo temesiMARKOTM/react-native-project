@@ -18,6 +18,21 @@ const MINTALISTA = [
     kep: 'https://picsum.photos/seed/eger/600/320',
   },
   { id: '3', cim: 'Tokaji borvidék', hely: 'Tokaj', kedvenc: false },
+  {
+    id: '4',
+    cim: 'Szépasszony-völgy',
+    hely: 'Eger',
+    leiras: 'Este végigsétáltunk a pincesoron.',
+    kedvenc: false,
+  },
+  {
+    id: '5',
+    cim: 'Pécsi séta',
+    hely: 'Pécs',
+    leiras: 'Megnéztük a székesegyházat és a Zsolnay negyedet.',
+    kedvenc: false,
+    kep: 'https://picsum.photos/seed/pecs/600/320',
+  },
 ];
 
 export default function useBejegyzesek() {

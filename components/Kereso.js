@@ -14,13 +14,13 @@ export default function Kereso({ kereses, onKereses, szuro, onSzuro, csoportos, 
     <>
       <View style={styles.sor}>
         <Mezo style={styles.kitolt} placeholder="Keresés" value={kereses} onChangeText={onKereses} />
-        <Gomb cim="Törlés" tipus="masodlagos" onPress={() => onKereses('')} />
-        <Gomb
-          cim={csoportos ? 'Csoportosítás: be' : 'Csoportosítás: ki'}
-          tipus={csoportos ? 'elsodleges' : 'masodlagos'}
-          onPress={onCsoportos}
-        />
+        <Gomb cim="Törlés" tipus="masodlagos" style={styles.torles} onPress={() => onKereses('')} />
       </View>
+      <Gomb
+        cim={csoportos ? 'Csoportosítás: be' : 'Csoportosítás: ki'}
+        tipus={csoportos ? 'elsodleges' : 'masodlagos'}
+        onPress={onCsoportos}
+      />
       <View style={styles.sor}>
         {SZUROK.map((s) => (
           <Gomb
@@ -43,5 +43,8 @@ const styles = StyleSheet.create({
   },
   kitolt: {
     flex: 1,
+  },
+  torles: {
+    width: 90,
   },
 });

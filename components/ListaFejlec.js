@@ -6,7 +6,7 @@ import KedvencSav from './KedvencSav';
 import TemaValtoGomb from './TemaValtoGomb';
 import UjBejegyzes from './UjBejegyzes';
 
-export default function ListaFejlec({ osszes, talalatok, kedvencek, onHozzaad }) {
+export default function ListaFejlec({ osszes, talalatok, kedvencek, urlap }) {
   const { szinek } = useContext(TemaContext);
   const szoveg = { color: szinek.szoveg };
   const statDoboz = [styles.statDoboz, { borderColor: szinek.keret }];
@@ -23,7 +23,7 @@ export default function ListaFejlec({ osszes, talalatok, kedvencek, onHozzaad })
         </View>
       </View>
       <KedvencSav kedvencek={kedvencek} />
-      <UjBejegyzes onHozzaad={onHozzaad} />
+      <UjBejegyzes urlap={urlap} />
       <Text style={{ color: szinek.szurke }}>Találatok: {talalatok}</Text>
     </View>
   );

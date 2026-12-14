@@ -5,7 +5,6 @@ import { betumeret, tavolsag } from '../theme';
 import Gomb from './Gomb';
 
 function Bejegyzes({ id, cim, hely, leiras, kep, kedvenc, onKedvencValt }) {
-  console.log('Bejegyzes render:', cim);
   const { szinek } = useContext(TemaContext);
   const szoveg = { color: szinek.szoveg };
 

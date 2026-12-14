@@ -1,29 +1,26 @@
 import { useContext } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { TemaContext } from '../context/TemaContext';
-import { tavolsag } from '../theme';
+import { kozos, tavolsag } from '../theme';
 
 export default function Gomb({ cim, onPress, tipus = 'elsodleges', style }) {
   const { szinek } = useContext(TemaContext);
-  const valtozatok = {
-    elsodleges: { hatter: szinek.kiemeles, keret: szinek.kiemeles, szoveg: szinek.gombSzoveg },
-    masodlagos: { hatter: 'transparent', keret: szinek.keret, szoveg: szinek.szoveg },
-    veszelyes: { hatter: 'transparent', keret: szinek.veszely, szoveg: szinek.veszely },
+  const temaStilus = {
+    elsodleges: { backgroundColor: szinek.kiemeles },
+    masodlagos: { borderColor: szinek.keret },
   };
-  const valtozat = valtozatok[tipus];
+  const feliratSzin = {
+    elsodleges: szinek.gombSzoveg,
+    masodlagos: szinek.szoveg,
+    veszelyes: szinek.veszely,
+  };
 
   return (
     <Pressable
       onPress={onPress}
-      style={({ pressed }) => [
-        styles.gomb,
-        styles[tipus],
-        { backgroundColor: valtozat.hatter, borderColor: valtozat.keret },
-        style,
-        pressed && styles.lenyomva,
-      ]}
+      style={({ pressed }) => [styles.gomb, styles[tipus], temaStilus[tipus], style, pressed && styles.lenyomva]}
     >
-      <Text style={{ color: valtozat.szoveg }}>{cim}</Text>
+      <Text style={{ color: feliratSzin[tipus] }}>{cim}</Text>
     </Pressable>
   );
 }
@@ -32,17 +29,18 @@ const styles = StyleSheet.create({
   gomb: {
     padding: tavolsag.m,
     borderRadius: tavolsag.sarok,
+    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
   elsodleges: {
-    borderWidth: 1,
+    borderColor: 'transparent',
   },
   masodlagos: {
-    borderWidth: 1,
+    backgroundColor: 'transparent',
   },
   veszelyes: {
-    borderWidth: 1,
+    borderColor: kozos.veszely,
   },
   lenyomva: {
     opacity: 0.5,
