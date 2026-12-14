@@ -1,10 +1,11 @@
-import { useContext } from 'react';
+import { memo, useContext } from 'react';
 import { Image, Platform, StyleSheet, Text, View } from 'react-native';
 import { TemaContext } from '../context/TemaContext';
 import { betumeret, tavolsag } from '../theme';
 import Gomb from './Gomb';
 
-export default function Bejegyzes({ cim, hely, leiras, kep, kedvenc, onKedvencValt }) {
+function Bejegyzes({ id, cim, hely, leiras, kep, kedvenc, onKedvencValt }) {
+  console.log('Bejegyzes render:', cim);
   const { szinek } = useContext(TemaContext);
   const szoveg = { color: szinek.szoveg };
 
@@ -13,19 +14,23 @@ export default function Bejegyzes({ cim, hely, leiras, kep, kedvenc, onKedvencVa
       style={[
         styles.kartya,
         { backgroundColor: szinek.kartya, borderColor: szinek.keret, shadowColor: szinek.arnyek },
-        kedvenc && [styles.kedvenc, { borderLeftColor: szinek.kedvenc }],
+        kedvenc && [styles.kedvenc, { borderLeftColor: szinek.kiemeles }],
       ]}
     >
       {kep ? (
         <View>
           <Image source={{ uri: kep }} style={styles.kep} />
-          {kedvenc ? <Text style={[styles.csillag, { color: szinek.kedvenc }]}>★</Text> : null}
+          {kedvenc ? <Text style={[styles.csillag, { color: szinek.csillag }]}>★</Text> : null}
         </View>
       ) : null}
 
       <View style={styles.fejlec}>
         <Text style={[styles.cim, szoveg]}>{cim}</Text>
-        <Gomb cim={kedvenc ? '★ Kedvenc' : '☆ Kedvenc'} onPress={onKedvencValt} />
+        <Gomb
+          cim={kedvenc ? '★' : '☆'}
+          tipus={kedvenc ? 'elsodleges' : 'masodlagos'}
+          onPress={() => onKedvencValt(id)}
+        />
       </View>
 
       <Text style={szoveg}>
@@ -51,16 +56,16 @@ const styles = StyleSheet.create({
     ...Platform.select({
       ios: {
         shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.2,
+        shadowOpacity: 0.08,
         shadowRadius: 4,
       },
       android: {
-        elevation: 3,
+        elevation: 1,
       },
     }),
   },
   kedvenc: {
-    borderLeftWidth: 5,
+    borderLeftWidth: 3,
   },
   kep: {
     width: '100%',
@@ -85,3 +90,5 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
+
+export default memo(Bejegyzes);

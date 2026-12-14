@@ -9,17 +9,17 @@ const SZUROK = [
   { kulcs: 'nemkedvenc', felirat: 'Nem kedvencek' },
 ];
 
-export default function Kereso({ kereses, onKereses, szuro, onSzuro }) {
+export default function Kereso({ kereses, onKereses, szuro, onSzuro, csoportos, onCsoportos }) {
   return (
     <>
       <View style={styles.sor}>
-        <Mezo
-          style={styles.kitolt}
-          placeholder="Keresés cím vagy helyszín alapján"
-          value={kereses}
-          onChangeText={onKereses}
+        <Mezo style={styles.kitolt} placeholder="Keresés" value={kereses} onChangeText={onKereses} />
+        <Gomb cim="Törlés" tipus="masodlagos" onPress={() => onKereses('')} />
+        <Gomb
+          cim={csoportos ? 'Csoportosítás: be' : 'Csoportosítás: ki'}
+          tipus={csoportos ? 'elsodleges' : 'masodlagos'}
+          onPress={onCsoportos}
         />
-        <Gomb cim="Törlés" tipus="veszelyes" style={styles.torles} onPress={() => onKereses('')} />
       </View>
       <View style={styles.sor}>
         {SZUROK.map((s) => (
@@ -43,8 +43,5 @@ const styles = StyleSheet.create({
   },
   kitolt: {
     flex: 1,
-  },
-  torles: {
-    width: 90,
   },
 });

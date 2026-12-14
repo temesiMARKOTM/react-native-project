@@ -1,29 +1,29 @@
 const kozos = {
-  masodlagos: '#6b6b6b',
   veszely: '#d62828',
-  kedvenc: '#f5b400',
-  gombSzoveg: '#ffffff',
+  csillag: '#ffffff',
   arnyek: '#000000',
 };
 
 export const szinek = {
   vilagos: {
     ...kozos,
-    hatter: '#f2f2f2',
+    hatter: '#ffffff',
     kartya: '#ffffff',
-    szoveg: '#222222',
-    szurke: '#777777',
-    keret: '#d0d0d0',
-    kiemeles: '#2f6fed',
+    szoveg: '#000000',
+    szurke: '#6b6b6b',
+    keret: '#e2e2e2',
+    kiemeles: '#000000',
+    gombSzoveg: '#ffffff',
   },
   sotet: {
     ...kozos,
-    hatter: '#121212',
-    kartya: '#1e1e1e',
-    szoveg: '#f2f2f2',
-    szurke: '#aaaaaa',
-    keret: '#444444',
-    kiemeles: '#4c86ff',
+    hatter: '#000000',
+    kartya: '#111111',
+    szoveg: '#ffffff',
+    szurke: '#9a9a9a',
+    keret: '#2a2a2a',
+    kiemeles: '#ffffff',
+    gombSzoveg: '#000000',
   },
 };
 
@@ -37,6 +37,6 @@ export const tavolsag = {
 
 export const betumeret = {
   normal: 14,
-  cim: 18,
-  csillag: 28,
+  cim: 17,
+  csillag: 24,
 };

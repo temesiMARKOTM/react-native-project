@@ -1,79 +1,109 @@
-import { useContext, useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { useCallback, useContext, useState } from 'react';
+import { ActivityIndicator, FlatList, SectionList, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { TemaContext } from '../context/TemaContext';
 import useBejegyzesek from '../hooks/useBejegyzesek';
+import useSzures from '../hooks/useSzures';
 import { tavolsag } from '../theme';
 import Bejegyzes from './Bejegyzes';
 import Kereso from './Kereso';
-import TemaValtoGomb from './TemaValtoGomb';
-import UjBejegyzes from './UjBejegyzes';
+import ListaFejlec from './ListaFejlec';
+
+function Elvalaszto() {
+  const { szinek } = useContext(TemaContext);
+  return <View style={[styles.elvalaszto, { backgroundColor: szinek.keret }]} />;
+}
 
 export default function Naplo() {
   const { szinek } = useContext(TemaContext);
-  const { bejegyzesek, betoltes, hozzaad, kedvencValt } = useBejegyzesek();
+  const { bejegyzesek, betoltes, frissul, hozzaad, kedvencValt, frissit } = useBejegyzesek();
   const { width } = useWindowDimensions();
-  const ketOszlop = width >= 600;
+  const oszlopok = width >= 600 ? 2 : 1;
 
   const [kereses, setKereses] = useState('');
   const [szuro, setSzuro] = useState('osszes');
+  const [csoportos, setCsoportos] = useState(false);
 
-  const osszes = bejegyzesek.length;
-  const kedvencek = bejegyzesek.filter((b) => b.kedvenc).length;
+  const { lathato, csoportok } = useSzures(bejegyzesek, kereses, szuro);
 
-  const lathato = useMemo(() => {
-    const kifejezes = kereses.trim().toLowerCase();
-    return bejegyzesek.filter((b) => {
-      const talalat = b.cim.toLowerCase().includes(kifejezes) || b.hely.toLowerCase().includes(kifejezes);
-      const szuroOk =
-        szuro === 'osszes' || (szuro === 'kedvenc' && b.kedvenc) || (szuro === 'nemkedvenc' && !b.kedvenc);
-      return talalat && szuroOk;
-    });
-  }, [bejegyzesek, kereses, szuro]);
+  const renderBejegyzes = useCallback(
+    ({ item }) => (
+      <View style={!csoportos && oszlopok > 1 && styles.oszlop}>
+        <Bejegyzes {...item} onKedvencValt={kedvencValt} />
+      </View>
+    ),
+    [csoportos, oszlopok, kedvencValt],
+  );
 
-  const szoveg = { color: szinek.szoveg };
-  const statDoboz = [styles.statDoboz, { backgroundColor: szinek.kartya }];
+  if (betoltes) {
+    return (
+      <View style={[styles.kozep, { backgroundColor: szinek.hatter }]}>
+        <ActivityIndicator size="large" color={szinek.kiemeles} />
+      </View>
+    );
+  }
+
+  const halvany = [styles.uzenet, { color: szinek.szurke }];
+  const listaProps = {
+    keyExtractor: (item) => item.id,
+    renderItem: renderBejegyzes,
+    style: styles.lista,
+    contentContainerStyle: styles.tartalom,
+    keyboardShouldPersistTaps: 'handled',
+    ItemSeparatorComponent: Elvalaszto,
+    ListHeaderComponent: (
+      <ListaFejlec
+        osszes={bejegyzesek.length}
+        talalatok={lathato.length}
+        kedvencek={bejegyzesek.filter((b) => b.kedvenc)}
+        onHozzaad={hozzaad}
+      />
+    ),
+    ListFooterComponent: <Text style={halvany}>{lathato.length} bejegyzés látható</Text>,
+    ListEmptyComponent: (
+      <Text style={halvany}>
+        {bejegyzesek.length === 0 ? 'Még nincs bejegyzés.' : 'Nincs a keresésnek megfelelő találat.'}
+      </Text>
+    ),
+    refreshing: frissul,
+    onRefresh: frissit,
+    onEndReached: () => console.log('A lista vége'),
+    onEndReachedThreshold: 0.5,
+  };
 
   return (
     <SafeAreaView style={[styles.gyoker, { backgroundColor: szinek.hatter }]}>
-      <ScrollView contentContainerStyle={styles.tartalom} keyboardShouldPersistTaps="handled">
-        <TemaValtoGomb />
+      <View style={styles.kereso}>
+        <Kereso
+          kereses={kereses}
+          onKereses={setKereses}
+          szuro={szuro}
+          onSzuro={setSzuro}
+          csoportos={csoportos}
+          onCsoportos={() => setCsoportos((c) => !c)}
+        />
+      </View>
 
-        <View style={styles.sor}>
-          <View style={statDoboz}>
-            <Text style={szoveg}>Összes: {osszes}</Text>
-          </View>
-          <View style={statDoboz}>
-            <Text style={szoveg}>Kedvenc: {kedvencek}</Text>
-          </View>
-        </View>
-
-        <UjBejegyzes onHozzaad={hozzaad} />
-        <Kereso kereses={kereses} onKereses={setKereses} szuro={szuro} onSzuro={setSzuro} />
-
-        <Text style={szoveg}>
-          Találatok: {lathato.length} / {osszes}
-        </Text>
-
-        {betoltes ? (
-          <Text style={szoveg}>Betöltés...</Text>
-        ) : (
-          <View style={ketOszlop && styles.racs}>
-            {lathato.map((b) => (
-              <View key={b.id} style={ketOszlop && styles.oszlop}>
-                <Bejegyzes
-                  cim={b.cim}
-                  hely={b.hely}
-                  leiras={b.leiras}
-                  kep={b.kep}
-                  kedvenc={b.kedvenc}
-                  onKedvencValt={() => kedvencValt(b.id)}
-                />
-              </View>
-            ))}
-          </View>
-        )}
-      </ScrollView>
+      {csoportos ? (
+        <SectionList
+          {...listaProps}
+          sections={csoportok}
+          stickySectionHeadersEnabled={false}
+          renderSectionHeader={({ section }) => (
+            <Text style={[styles.csoportFejlec, { color: szinek.szoveg }]}>
+              {section.title} ({section.data.length})
+            </Text>
+          )}
+        />
+      ) : (
+        <FlatList
+          {...listaProps}
+          key={oszlopok}
+          data={lathato}
+          numColumns={oszlopok}
+          columnWrapperStyle={oszlopok > 1 ? styles.oszlopSor : null}
+        />
+      )}
     </SafeAreaView>
   );
 }
@@ -82,26 +112,38 @@ const styles = StyleSheet.create({
   gyoker: {
     flex: 1,
   },
-  tartalom: {
-    padding: tavolsag.l,
-    gap: tavolsag.m,
-  },
-  sor: {
-    flexDirection: 'row',
-    gap: tavolsag.s,
-  },
-  statDoboz: {
+  kozep: {
     flex: 1,
-    padding: tavolsag.m,
-    borderRadius: tavolsag.sarok,
+    justifyContent: 'center',
     alignItems: 'center',
   },
-  racs: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
+  kereso: {
+    padding: tavolsag.l,
+    gap: tavolsag.s,
+  },
+  lista: {
+    flex: 1,
+  },
+  tartalom: {
+    paddingHorizontal: tavolsag.l,
+    paddingBottom: tavolsag.l,
+  },
+  elvalaszto: {
+    height: StyleSheet.hairlineWidth,
+    marginVertical: tavolsag.xs,
+  },
+  uzenet: {
+    textAlign: 'center',
+    padding: tavolsag.l,
+  },
+  oszlopSor: {
+    gap: tavolsag.s,
   },
   oszlop: {
-    width: '48%',
+    width: '48.5%',
+  },
+  csoportFejlec: {
+    fontWeight: 'bold',
+    paddingVertical: tavolsag.s,
   },
 });

@@ -5,11 +5,12 @@ import { tavolsag } from '../theme';
 
 export default function Gomb({ cim, onPress, tipus = 'elsodleges', style }) {
   const { szinek } = useContext(TemaContext);
-  const hatterek = {
-    elsodleges: szinek.kiemeles,
-    masodlagos: szinek.masodlagos,
-    veszelyes: szinek.veszely,
+  const valtozatok = {
+    elsodleges: { hatter: szinek.kiemeles, keret: szinek.kiemeles, szoveg: szinek.gombSzoveg },
+    masodlagos: { hatter: 'transparent', keret: szinek.keret, szoveg: szinek.szoveg },
+    veszelyes: { hatter: 'transparent', keret: szinek.veszely, szoveg: szinek.veszely },
   };
+  const valtozat = valtozatok[tipus];
 
   return (
     <Pressable
@@ -17,12 +18,12 @@ export default function Gomb({ cim, onPress, tipus = 'elsodleges', style }) {
       style={({ pressed }) => [
         styles.gomb,
         styles[tipus],
-        { backgroundColor: hatterek[tipus], borderColor: szinek.keret },
+        { backgroundColor: valtozat.hatter, borderColor: valtozat.keret },
         style,
         pressed && styles.lenyomva,
       ]}
     >
-      <Text style={{ color: szinek.gombSzoveg }}>{cim}</Text>
+      <Text style={{ color: valtozat.szoveg }}>{cim}</Text>
     </Pressable>
   );
 }
@@ -35,13 +36,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   elsodleges: {
-    borderWidth: 0,
+    borderWidth: 1,
   },
   masodlagos: {
     borderWidth: 1,
   },
   veszelyes: {
-    borderWidth: 2,
+    borderWidth: 1,
   },
   lenyomva: {
     opacity: 0.5,
