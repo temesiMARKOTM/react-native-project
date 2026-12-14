@@ -7,6 +7,7 @@ const MINTALISTA = [
     hely: 'Siófok',
     leiras: 'Napsütés, fagyi és hosszú séta a parton.',
     kedvenc: false,
+    kep: 'https://picsum.photos/seed/siofok/600/320',
   },
   {
     id: 2,
@@ -14,6 +15,7 @@ const MINTALISTA = [
     hely: 'Eger',
     leiras: 'Felmentünk a bástyákra, onnan szép a kilátás a városra.',
     kedvenc: true,
+    kep: 'https://picsum.photos/seed/eger/600/320',
   },
   { id: 3, cim: 'Tokaji borvidék', hely: 'Tokaj', kedvenc: false },
 ];
@@ -21,16 +23,11 @@ const MINTALISTA = [
 export default function useBejegyzesek() {
   const [bejegyzesek, setBejegyzesek] = useState([]);
   const [betoltes, setBetoltes] = useState(true);
-
-  // Csak az első renderelés után fut le (üres függőségi lista).
-  // A setTimeout egy lassú betöltést szimulál.
   useEffect(() => {
     const idozito = setTimeout(() => {
       setBejegyzesek(MINTALISTA);
       setBetoltes(false);
     }, 800);
-
-    // Takarítás: ha a komponens eltűnik betöltés előtt, ne maradjon időzítő.
     return () => clearTimeout(idozito);
   }, []);
 

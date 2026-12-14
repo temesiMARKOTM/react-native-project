@@ -1,17 +1,30 @@
 import { StatusBar } from 'expo-status-bar';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { useColorScheme } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Naplo from './components/Naplo';
 import { TemaContext } from './context/TemaContext';
+import { szinek } from './theme';
 
 export default function App() {
-  const [tema, setTema] = useState('vilagos');
+  const rendszerTema = useColorScheme();
+  const [tema, setTema] = useState(rendszerTema === 'dark' ? 'sotet' : 'vilagos');
 
-  const valt = () => setTema((t) => (t === 'vilagos' ? 'sotet' : 'vilagos'));
+  const ertek = useMemo(
+    () => ({
+      tema,
+      szinek: szinek[tema],
+      valt: () => setTema((t) => (t === 'vilagos' ? 'sotet' : 'vilagos')),
+    }),
+    [tema],
+  );
 
   return (
-    <TemaContext.Provider value={{ tema, valt }}>
-      <Naplo />
-      <StatusBar style={tema === 'vilagos' ? 'dark' : 'light'} />
-    </TemaContext.Provider>
+    <SafeAreaProvider>
+      <TemaContext.Provider value={ertek}>
+        <Naplo />
+        <StatusBar style={tema === 'vilagos' ? 'dark' : 'light'} />
+      </TemaContext.Provider>
+    </SafeAreaProvider>
   );
 }
