@@ -40,3 +40,8 @@ export const betumeret = {
   cim: 17,
   csillag: 24,
 };
+
+export const elrendezes = {
+  toresPont: 600,
+  oszlopSzelesseg: '48.5%',
+};

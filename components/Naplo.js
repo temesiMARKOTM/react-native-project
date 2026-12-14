@@ -5,7 +5,7 @@ import { TemaContext } from '../context/TemaContext';
 import useBejegyzesek from '../hooks/useBejegyzesek';
 import useSzures from '../hooks/useSzures';
 import useUrlap from '../hooks/useUrlap';
-import { tavolsag } from '../theme';
+import { elrendezes, tavolsag } from '../theme';
 import Bejegyzes from './Bejegyzes';
 import Kereso from './Kereso';
 import ListaFejlec from './ListaFejlec';
@@ -20,7 +20,7 @@ export default function Naplo() {
   const { bejegyzesek, betoltes, frissul, hozzaad, kedvencValt, frissit } = useBejegyzesek();
   const urlap = useUrlap(hozzaad);
   const { width } = useWindowDimensions();
-  const oszlopok = width >= 600 ? 2 : 1;
+  const oszlopok = width >= elrendezes.toresPont ? 2 : 1;
 
   const [kereses, setKereses] = useState('');
   const [szuro, setSzuro] = useState('osszes');
@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
     gap: tavolsag.s,
   },
   oszlop: {
-    width: '48.5%',
+    width: elrendezes.oszlopSzelesseg,
   },
   csoportFejlec: {
     fontWeight: 'bold',

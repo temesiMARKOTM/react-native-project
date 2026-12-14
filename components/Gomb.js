@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { TemaContext } from '../context/TemaContext';
-import { kozos, tavolsag } from '../theme';
+import { betumeret, kozos, tavolsag } from '../theme';
 
 export default function Gomb({ cim, onPress, tipus = 'elsodleges', style }) {
   const { szinek } = useContext(TemaContext);
@@ -20,7 +20,7 @@ export default function Gomb({ cim, onPress, tipus = 'elsodleges', style }) {
       onPress={onPress}
       style={({ pressed }) => [styles.gomb, styles[tipus], temaStilus[tipus], style, pressed && styles.lenyomva]}
     >
-      <Text style={{ color: feliratSzin[tipus] }}>{cim}</Text>
+      <Text style={{ color: feliratSzin[tipus], fontSize: betumeret.normal }}>{cim}</Text>
     </Pressable>
   );
 }
